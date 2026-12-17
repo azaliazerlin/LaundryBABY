@@ -135,7 +135,7 @@ F.S.: <keadaan akhir variabel setelah diubah>}**/
 const char *getNamaLayanan(int kodeLayanan)
 /**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
 const char *getNamaMetodePengantaran(int kodeMetode)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
 const char *getNamaStatus(int kodeStatus)
 {Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
 void lihatTransaksiPerLayanan(const Transaksi dataTransaksi[], int jumlahData)
