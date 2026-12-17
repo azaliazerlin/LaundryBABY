@@ -1,0 +1,6 @@
+# File hasil kompilasi / executable
+*.exe
+*.out
+
+# File data lokal (opsional, hapus baris ini jika data_laundry.txt ingin ikut diunggah)
+data_laundry.txt
