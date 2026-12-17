@@ -137,67 +137,67 @@ const char *getNamaLayanan(int kodeLayanan)
 const char *getNamaMetodePengantaran(int kodeMetode)
 /**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
 const char *getNamaStatus(int kodeStatus)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
 void lihatTransaksiPerLayanan(const Transaksi dataTransaksi[], int jumlahData)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilSubmenuFilterLayanan(void)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void prosesLihatPerLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void hitungTransaksiByLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan, int *jumlahCocok)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilTabelTransaksiByLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan, int *jumlahCocok)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void lihatTransaksiPerMetodPengantaran(const Transaksi dataTransaksi[], int jumlahData)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilSubmenuFilterMetodePengantaran(void)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void prosesLihatPerMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void hitungTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode, int *jumlahCocok)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilTabelTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode, int *jumlahCocok)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void hitungRekapitulasiSelesai(const Transaksi dataTransaksi[], int jumlahData, Rekapitulasi *rekapSelesai)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void lihatRekapitulasiSelesai(const Transaksi dataTransaksi[], int jumlahData, Rekapitulasi rekapSelesai)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilRingkasanRekapitulasiSelesai(Rekapitulasi rekapSelesai)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void bacaPilihanMenuKembali(void)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void bersihkanBuffer(void)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 
 //Program Utama
 
