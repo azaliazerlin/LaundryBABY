@@ -329,62 +329,116 @@ bool menuLanjutUpdateStatusAwal(const char *namaStatusAwal) {
 
 /* ===== SAYYIDA ===== */
 //Body Modul Prosedur Lihat Seluruh Transaksi
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void lihatSeluruhTransaksi(const Transaksi dataTransaksi[], int jumlahData) {
 }
 //Body Modul Prosedur Baris Tabel Transaksi
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilBarisTabelTransaksi(Transaksi trx) {
 }
 //Body Modul Fungsi Ambil Nama Layanan
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
 const char *getNamaLayanan(int kodeLayanan) {
 }
 //Body Modul Fungsi Ambil Nama Metode Pengantaran
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
 const char *getNamaMetodePengantaran(int kodeMetode) {
 }
 //Body Modul Fungsi Ambil Nama Status
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
 const char *getNamaStatus(int kodeStatus) {
 }
 //Body Modul Prosedur Lihat Transaksi per Layanan
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void lihatTransaksiPerLayanan(const Transaksi dataTransaksi[], int jumlahData) {
 }
 //Body Modul Prosedur Submenu Filter Layanan
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilSubmenuFilterLayanan(void) {
 }
 //Body Modul Prosedur Proses Lihat per Layanan
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void prosesLihatPerLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan) {
 }
 //Body Modul Prosedur Hitung Transaksi per Layanan
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void hitungTransaksiByLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan, int *jumlahCocok) {
 }
 //Body Modul Prosedur Tabel Transaksi per Layanan
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilTabelTransaksiByLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan, int *jumlahCocok) {
 }
 //Body Modul Prosedur Lihat Transaksi per Metode Pengantaran
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void lihatTransaksiPerMetodPengantaran(const Transaksi dataTransaksi[], int jumlahData) {
 }
 //Body Modul Prosedur Submenu Filter Metode Pengantaran
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilSubmenuFilterMetodePengantaran(void) {
 }
 //Body Modul Prosedur Proses Lihat per Metode Pengantaran
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void prosesLihatPerMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode) {
 }
 //Body Modul Prosedur Hitung Transaksi per Metode Pengantaran
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void hitungTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode, int *jumlahCocok) {
 }
 //Body Modul Prosedur Tabel Transaksi per Metode Pengantaran
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilTabelTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode, int *jumlahCocok) {
 }
 //Body Modul Prosedur Hitung Rekapitulasi Selesai
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void hitungRekapitulasiSelesai(const Transaksi dataTransaksi[], int jumlahData, Rekapitulasi *rekapSelesai) {
 }
 //Body Modul Prosedur Lihat Rekapitulasi Selesai
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void lihatRekapitulasiSelesai(const Transaksi dataTransaksi[], int jumlahData, Rekapitulasi rekapSelesai) {
 }
 //Body Modul Prosedur Ringkasan Rekapitulasi
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilRingkasanRekapitulasiSelesai(Rekapitulasi rekapSelesai) {
 }
 //Body Modul Prosedur Pilihan Menu Kembali
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void bacaPilihanMenuKembali(void) {
 }
 //Body Modul Prosedur Bersihkan Buffer
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
+I.S.: <keadaan awal variabel yang mau diubah>
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void bersihkanBuffer(void) {
 }
