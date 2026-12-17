@@ -125,9 +125,9 @@ bool menuLanjutUpdateStatusAwal(const char *namaStatusAwal)
 
 /* ===== SAYYIDA - Tampilan Data dan Rekapitulasi ===== */
 void lihatSeluruhTransaksi(const Transaksi dataTransaksi[], int jumlahData)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
 void tampilBarisTabelTransaksi(Transaksi trx)
 {Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
