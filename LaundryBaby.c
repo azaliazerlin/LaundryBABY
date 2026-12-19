@@ -2,141 +2,170 @@
 #include <stdbool.h>
 #include <string.h>
 
+//Deklarasi Variabel Global
+int MAX = 500;
+int MAX_ID = 5;
+int MAX_NAMA = 41;
+int MAX_TELP = 14;
+typedef struct {char id[MAX_ID]; char nama[MAX_NAMA]; char noTelp[MAX_TELP]; int layanan; int berat; long biaya; int status; int metodePengantaran} Transaksi;
+typedef struct {int totalTransaksiSelesai; int totalTransaksiDiskon; int totalBeratSelesai; long totalPendapatanSelesai} Rekapitulasi;
+
+//Deklarasi Header Modul
 /* ===== AZALIA - Tambah Transaksi Baru, Validasi Data, dan Penyimpanan File ===== */
 bool validasiFieldTransaksi(Transaksi trx)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Validasi Field Transaksi
 bool validasiFieldTransaksi(Transaksi trx) {
 }
 
 int parseBarisFile(const char *baris, Transaksi *trx)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Parse Baris File
 int parseBarisFile(const char *baris, Transaksi *trx) {
 }
 
 bool validasiNama(const char *nama)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Validasi Nama
 bool validasiNama(const char *nama) {
 }
 
 bool validasiNoTelp(const char *noTelp)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Validasi Nomor Telepon
 bool validasiNoTelp(const char *noTelp) {
 }
 
 bool validasiBeratCucian(int berat)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Validasi Berat Cucian
 bool validasiBeratCucian(int berat) {
 }
 
 char *inputNamaPelanggan(void)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Input Nama Pelanggan
 char *inputNamaPelanggan(void) {
 }
 
 char *inputNoTelpPelanggan(void)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Input Nomor Telepon
 char *inputNoTelpPelanggan(void) {
 }
 
 int inputBeratCucian(void)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Input Berat Cucian
 int inputBeratCucian(void) {
 }
 
 bool menuTambahTransaksiBaru(void)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Menu Tambah Transaksi Baru
 bool menuTambahTransaksiBaru(void) {
 }
 
 char *generateIDTransaksi(int jumlahData)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Buat ID Transaksi
 char *generateIDTransaksi(int jumlahData) {
 }
 
 char *formatID(const char *prefix, int nomorUrut)
-{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}
+/**{Deskripsi: Fungsi mengembalikan <nilai yang direpresentasikan oleh output fungsi>}**/
+
 //Body Modul Fungsi Format ID Transaksi
 char *formatID(const char *prefix, int nomorUrut) {
 }
 
 void tambahTransaksiBaru(Transaksi dataTransaksi[], int *jumlahData)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
+
 //Body Modul Prosedur Tambah Transaksi Baru
 void tambahTransaksiBaru(Transaksi dataTransaksi[], int *jumlahData) {
 }
 
 void inputDataTransaksi(Transaksi dataTransaksi[], int jumlahData, long *biayaAwal, long *diskon, long *biayaBayar)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
+
 //Body Modul Prosedur Input Data Transaksi
 void inputDataTransaksi(Transaksi dataTransaksi[], int jumlahData, long *biayaAwal, long *diskon, long *biayaBayar) {
 }
 
 void tampilBiayaDanDiskon(long biayaAwal, long diskon, long biayaBayar)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
+
 //Body Modul Prosedur Tampil Biaya dan Diskon
 void tampilBiayaDanDiskon(long biayaAwal, long diskon, long biayaBayar) {
 }
 
 void muatDataDariFile(Transaksi dataTransaksi[], int *jumlahData)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
+
 //Body Modul Prosedur Muat Data dari File
 void muatDataDariFile(Transaksi dataTransaksi[], int *jumlahData) {
 }
 
 void pisahkanField(const char *baris, char *id, char *nama, char *noTelp, int *layanan, int *berat, long *biaya, int *status, int *metodePengantaran)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
+
 //Body Modul Prosedur Pisahkan Field
 void pisahkanField(const char *baris, char *id, char *nama, char *noTelp, int *layanan, int *berat, long *biaya, int *status, int *metodePengantaran) {
 }
 
 void simpanDataKeFile(const Transaksi dataTransaksi[], int jumlahData)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
+
 //Body Modul Prosedur Simpan Data ke File
 void simpanDataKeFile(const Transaksi dataTransaksi[], int jumlahData) {
 }
 
 void tulisBarisTransaksi(FILE *fileDataLaundry, Transaksi trx)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
+
 //Body Modul Prosedur Tulis Baris Transaksi
 void tulisBarisTransaksi(FILE *fileDataLaundry, Transaksi trx) {
 }
 
 void buatFileBaru(void)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
+
 //Body Modul Prosedur Buat File Baru
 void buatFileBaru(void) {
 }
 
 void bersihkanBuffer(void)
-{Deskripsi: <apa yang dilakukan oleh prosedur>
+/**{Deskripsi: <apa yang dilakukan oleh prosedur>
 I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}
+F.S.: <keadaan akhir variabel setelah diubah>}**/
+
 //Body Modul Prosedur Bersihkan Buffer
 void bersihkanBuffer(void) {
 }
@@ -442,3 +471,50 @@ F.S.: <keadaan akhir variabel setelah diubah>}
 //Body Modul Prosedur Tabel Transaksi per Metode Pengantaran
 void tampilTabelTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode, int *jumlahCocok) {
 }
+
+//Program Utama
+int pilihanMenu;
+bool selesai;
+Transaksi dataTransaksi[MAX];
+int jumlahData;
+Rekapitulasi rekapSelesai;
+selesai = false;
+muatDataDariFile(dataTransaksi, jumlahData);
+tampilMenu();
+do {
+    tampilInputPilihanMenu();
+    readPilihanMenu(&pilihanMenu);
+    bersihkanBuffer();
+    switch (pilihanMenu) {
+        case 1: 
+            tambahTransaksiBaru(dataTransaksi, &jumlahData);
+            tampilMenu();
+            break;
+        case 2:
+            updateStatusTransaksi(dataTransaksi, jumlahData, &rekapSelesai);
+            tampilMenu();
+            break;
+        case 3:
+            lihatSeluruhTransaksi(dataTransaksi, jumlahData);
+            tampilMenu();
+            break;
+        case 4:
+            lihatTransaksiPerLayanan(dataTransaksi, jumlahData);
+            tampilMenu();
+            break;
+        case 5:
+            lihatTransaksiPerMetodPengantaran(dataTransaksi, jumlahData);
+            tampilMenu();
+            break;
+        case 6:
+            lihatRekapitulasiSelesai(dataTransaksi, jumlahData, rekapSelesai);
+            tampilMenu();
+            break;
+        case 7:
+            keluarProgram();
+            selesai = true;
+        default:
+            printPesanKegagalan()
+    }
+} while (selesai == false);
+return 0;
