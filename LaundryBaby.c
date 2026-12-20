@@ -22,43 +22,43 @@ I.S.: File data_laundry.txt belum ada.
 F.S.: File data_laundry.txt sudah ada.}**/
 
 void simpanDataKeFile(Transaksi dataTransaksi[], int jumlahData);
-/**{Deskripsi: Prosedur untuk menyimpan setiap baris data transaksi ke file data_laundry.txt satu per satu
-I.S.: Data transaksi terbaru belum disimpan ke file data_laundry.txt
-F.S.: Data transaksi terbaru sudah disimpan ke file data_laundry.txt}**/
+/**{Deskripsi: Prosedur untuk menyimpan setiap baris data transaksi ke file data_laundry.txt satu per satu.
+I.S.: Data transaksi terbaru belum disimpan ke file data_laundry.txt.
+F.S.: Data transaksi terbaru sudah disimpan ke file data_laundry.txt.}**/
 
 void tulisBarisTransaksi(FILE *fileDataLaundry, Transaksi trx);
-/**{Deskripsi: Prosedur untuk menuliskan 1 baris data transaksi ke file data_laundry.txt
-I.S.: Data transaksi belum dituliskan ke file data_laundry.txt
-F.S.: Data transaksi sudah dituliskan ke file data_laundry.txt}**/
+/**{Deskripsi: Prosedur untuk menuliskan 1 baris data transaksi ke file data_laundry.txt.
+I.S.: Data transaksi belum dituliskan ke file data_laundry.txt.
+F.S.: Data transaksi sudah dituliskan ke file data_laundry.txt.}**/
 
 void bersihkanBuffer(void);
-/**{Deskripsi: Prosedur untuk membersihkan sisa karakter yang masih mengendap setelah scanf, misalnya '\0'
-I.S.: Sisa karakter yang tidak diperlukan belum terhapus
-F.S.: Sisa karakter yang tidak diperlukan sudah terhapus}**/
+/**{Deskripsi: Prosedur untuk membersihkan sisa karakter yang masih mengendap setelah scanf, misalnya '\0'.
+I.S.: Sisa karakter yang tidak diperlukan belum terhapus.
+F.S.: Sisa karakter yang tidak diperlukan sudah terhapus.}**/
 
 void tambahTransaksiBaru(Transaksi dataTransaksi[], int *jumlahData);
-/**{Deskripsi: Prosedur untuk menambahkan data transaksi baru ke array dataTransaksi dan menyimpannya ke file data_laundry.txt
-I.S.: Data transaksi baru belum ditambahkan dan disimpan
-F.S.: Data traansaksi baru sudah ditambahkan dan disimpan}**/
+/**{Deskripsi: Prosedur untuk menambahkan data transaksi baru ke array dataTransaksi dan menyimpannya ke file data_laundry.txt.
+I.S.: Data transaksi baru belum ditambahkan dan disimpan.
+F.S.: Data traansaksi baru sudah ditambahkan dan disimpan.}**/
 
 void inputDataTransaksi(Transaksi dataTransaksi[], int jumlahData, long *biayaAwal, long *diskon, long *biayaBayar);
-/**{Deskripsi: Prosedur memasukkan seluruh komponen data transaksi yang terdiri atas ID transaksi, nama pelanggan, nomor telepon pelanggan, pilihan layanan laundry, berat cucian, biaya, metode pengantaran, dan status pengerjaan laundry ke dalam array dataTransaksi
-I.S.: Seluruh komponen data transaksi belum dimasukkan ke array dataTransaksi
-F.S.: Seluruh komponen data transaksi sudah dimasukkan ke array dataTransaksi}**/
+/**{Deskripsi: Prosedur memasukkan seluruh komponen data transaksi yang terdiri atas ID transaksi, nama pelanggan, nomor telepon pelanggan, pilihan layanan laundry, berat cucian, biaya, metode pengantaran, dan status pengerjaan laundry ke dalam array dataTransaksi.
+I.S.: Seluruh komponen data transaksi belum dimasukkan ke array dataTransaksi.
+F.S.: Seluruh komponen data transaksi sudah dimasukkan ke array dataTransaksi.}**/
 
 void tampilBiayaDanDiskon(long biayaAwal, long diskon, long biayaBayar);
-/**{Deskripsi: Prosedur untuk menampilkan biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang perlu dibayarkan ke layar
-I.S.: Biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang perlu dibayarkan belum ditampilkan ke layar
-F.S.: Biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang perlu dibayarkan sudah ditampilkan ke layar}**/
+/**{Deskripsi: Prosedur untuk menampilkan biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang perlu dibayarkan ke layar.
+I.S.: Biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang perlu dibayarkan belum ditampilkan ke layar.
+F.S.: Biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang perlu dibayarkan sudah ditampilkan ke layar.}**/
 
 bool menuTambahTransaksiBaru(void);
-/**{Deskripsi: Fungsi mengembalikan nilai true jika pengguna ingin input transaksi lain dan mengembalikan nilai false jika pengguna ingin kembali ke halaman sebelumnya}**/
+/**{Deskripsi: Fungsi mengembalikan nilai true jika pengguna ingin input transaksi lain dan mengembalikan nilai false jika pengguna ingin kembali ke halaman sebelumnya.}**/
 
 char *generateIDTransaksi(int jumlahData);
-/**{Deskripsi: Fungsi mengembalikan 4 digit ID transaksi yang dibuat berdasarkan nomor urut data transaksi di file data_laundry.txt}**/
+/**{Deskripsi: Fungsi mengembalikan 4 digit ID transaksi yang dibuat berdasarkan nomor urut data transaksi di file data_laundry.txt.}**/
 
 char *formatID(const char *prefix, int nomorUrut);
-/**{Deskripsi: Fungsi mengembalikan 3 digit nomor urut data transaksi yang dibuat berdasarkan jumlah data yang sudah adu di file data_laundry.txt}**/
+/**{Deskripsi: Fungsi mengembalikan 3 digit nomor urut data transaksi yang dibuat berdasarkan jumlah data yang sudah adu di file data_laundry.txt.}**/
 
 int validasiNama(const char *nama);
 /**{Fungsi mengembalikan nilai:
@@ -67,11 +67,11 @@ int validasiNama(const char *nama);
 3 jika input mengandung karakter selain huruf dan spasi (angka, tanda baca, atau simbol);
 4 jika input valid.
 Syarat valid input nama pelanggan adalah:
-1. Wajib diisi
-2. Hanya huruf A sampai Z (kapital atau kecil) dan spasi, tanpa angka, tanda baca, dan simbol
-3. Minimal 3 huruf (spasi tidak dihitung)
-4. Maksimal 15 karakter termasuk spasi
-5. Tidak boleh diawali atau diakhiri spasi, dan tidak boleh ada dua spasi berurutan}**/
+1. Wajib diisi;
+2. Hanya huruf A sampai Z (kapital atau kecil) dan spasi, tanpa angka, tanda baca, dan simbol;
+3. Minimal 3 huruf (spasi tidak dihitung);
+4. Maksimal 15 karakter termasuk spasi;
+5. Tidak boleh diawali atau diakhiri spasi, dan tidak boleh ada dua spasi berurutan.}**/
 
 int validasiNoTelp(const char *noTelp);
 /**{Deskripsi: Fungsi mengembalikan nilai:
@@ -80,10 +80,10 @@ int validasiNoTelp(const char *noTelp);
 3 jika input tidak diawali angka nol;
 4 jika input valid.
 Syarat valid nomor telepon adalah:
-1. Wajib diisi
-2. Hanya angka 0 sampai 9, tanpa spasi, tanda baca, dan simbol
-3. Wajib diawali angka nol
-4. Minimal 10 digit dan maksimal 13 digit}**/
+1. Wajib diisi;
+2. Hanya angka 0 sampai 9, tanpa spasi, tanda baca, dan simbol;
+3. Wajib diawali angka nol;
+4. Minimal 10 digit dan maksimal 13 digit.}**/
 
 int validasiBeratCucian(const char *berat);
 /**{Deskripsi: Fungsi mengembalikan nilai:
@@ -92,45 +92,45 @@ int validasiBeratCucian(const char *berat);
 3 jika input diawali angka nol;
 4 jika input valid.
 Syarat valid nomor telepon adalah:
-1. Wajib diisi
-2. Hanya bilangan bulat positif, tanpa spasi, tanda baca, dan simbol
-3. Tidak boleh diawali angka nol
-4. Minimal 1 kg dan maksimal 1000 kg}**/
+1. Wajib diisi;
+2. Hanya bilangan bulat positif, tanpa spasi, tanda baca, dan simbol;
+3. Tidak boleh diawali angka nol;
+4. Minimal 1 kg dan maksimal 1000 kg.}**/
 
 void inputNamaPelanggan(char *output, size_t ukuran);
-/**{Deskripsi: Prosedur membaca dan memvalidasi nama pelanggan
-I.S.: Nama pelanggan belum terbaca dan tervalidasi
-F.S.: Nama pelanggan sudah terbaca dan tervalidasi}**/
+/**{Deskripsi: Prosedur membaca dan memvalidasi nama pelanggan.
+I.S.: Nama pelanggan belum terbaca dan tervalidasi.
+F.S.: Nama pelanggan sudah terbaca dan tervalidasi.}**/
 
 void inputNoTelpPelanggan(char *output, size_t ukuran);
-/**{Deskripsi: Prosedur membaca dan memvalidasi nomor telepon pelanggan
-I.S.: Nomor telepon pelanggan belum terbaca dan tervalidasi
-F.S.: Nomor telepon pelanggan sudah terbaca dan tervalidasi}**/
+/**{Deskripsi: Prosedur membaca dan memvalidasi nomor telepon pelanggan.
+I.S.: Nomor telepon pelanggan belum terbaca dan tervalidasi.
+F.S.: Nomor telepon pelanggan sudah terbaca dan tervalidasi.}**/
 
 int inputBeratCucian(void);
-/**{Deskripsi: Fungsi mengembalikan nilai integer yang merepresentasikan berat cucian}**/
+/**{Deskripsi: Fungsi mengembalikan nilai integer yang merepresentasikan berat cucian.}**/
 
 bool validasiMenuTambahTransaksi(int pilihan);
 /**{Deskripsi: Fungsi mengembalikan nilai boolean yang merepresentasikan kesesuaian input pilihan menu
-Fungsi mengembalikan nilai true jika input valid dan mengembalikan nilai false jika input tidak valid}**/
+Fungsi mengembalikan nilai true jika input valid dan mengembalikan nilai false jika input tidak valid.}**/
 
 bool validasiFieldTransaksi(Transaksi trx);
 /**{Deskripsi: Fungsi mengembalikan nilai boolean yang merepresentasikan kesesuaian seluruh field data transaksi
-Fungsi mengembalikan nilai true jika field valid dan mengembalikan nilai false jika field tidak valid}**/
+Fungsi mengembalikan nilai true jika field valid dan mengembalikan nilai false jika field tidak valid.}**/
 
 void parseBarisFile(char baris[], Transaksi *trxTemp, int *statusParse);
-/**{Deskripsi: Prosedur mengubah satu baris data transaksi di file data_transaksi.txt menjadi struct Transaksi sementara dan memvalidasinya
-I.S.: Array baris berisi teks mentah dari file data_laundry.txt (bisa juga kosong); isi trxTemp belum terdefinisi atau terdapat sisa data lama; dan statusParse bernilai awal nol
-F.S.: Array baris berisi teks mentah dari file data_laundry.txt (bisa juga kosong)
-Jika hasil validasi field transaksi valid, trxTemp akan berisi hasil parse transaksi dan statusParse bernilai 1
-Jika hasil validasi field transaksi tidak valid, trxTemp akan dikosongkan dan statusParse bernilai 0}**/
+/**{Deskripsi: Prosedur mengubah satu baris data transaksi di file data_transaksi.txt menjadi struct Transaksi sementara dan memvalidasinya.
+I.S.: Array baris berisi teks mentah dari file data_laundry.txt (bisa juga kosong); isi trxTemp belum terdefinisi atau terdapat sisa data lama; dan statusParse bernilai awal nol.
+F.S.: Array baris berisi teks mentah dari file data_laundry.txt (bisa juga kosong).
+Jika hasil validasi field transaksi valid, trxTemp akan berisi hasil parse transaksi dan statusParse bernilai 1.
+Jika hasil validasi field transaksi tidak valid, trxTemp akan dikosongkan dan statusParse bernilai 0.}**/
 
 void pisahkanField(const char *baris, char *id, char *nama, char *noTelp, int *layanan, int *berat, long *biaya, int *status, int *metodePengantaran);
-/**{Deskripsi: Prosedur memecah satu baris teks berdelimiter '|' menjadi field-field transaksi
-I.S.: Array baris berisi teks transaksi (tanpa '\r'/'\n'); isi seluruh variabel output belum terdefinisi atau terdapat sisa data lama
-F.S.: Array baris berisi teks transaksi (tanpa '\r'/'\n')
-Jika valid, id, nama, noTelp, layanan, berat, biaya, status, dan metodePengantaran terisi sesuai hasil parse
-Jika tidak valid, id dikosongkan ("") dan field numerik bernilai 0}**/
+/**{Deskripsi: Prosedur memecah satu baris teks berdelimiter '|' menjadi field-field transaksi.
+I.S.: Array baris berisi teks transaksi (tanpa '\r'/'\n'); isi seluruh variabel output belum terdefinisi atau terdapat sisa data lama.
+F.S.: Array baris berisi teks transaksi (tanpa '\r'/'\n').
+Jika valid, id, nama, noTelp, layanan, berat, biaya, status, dan metodePengantaran terisi sesuai hasil parse.
+Jika tidak valid, id dikosongkan ("") dan field numerik bernilai 0.}**/
 
 //Rania
 int cariIndeksByIDDanStatus(const Transaksi dataTransaksi[], int jumlahData, const char *idTarget, int statusAwal);
