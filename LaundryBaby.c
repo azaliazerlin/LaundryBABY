@@ -1402,3 +1402,435 @@ void tampilRingkasanRekapitulasiSelesai(Rekapitulasi rekapSelesai) {
     printf("Total Pendapatan dari Transaksi Selesai: Rp %.2f\n", rekapSelesai.totalPendapatanSelesai);
     printf("-----------------------------------------------------------------------------------------------------------------------------\n\n");
 }
+
+
+/* ===== SAYYIDA - Layanan, Biaya, Metode Pengantaran, dan Filter Tampilan Data ===== */
+/*int getTarifLayanan(int kodeLayanan)
+ {Deskripsi: Fungsi mengembalikan tarif per kg sesuai kode layanan (1 = 5000, 2 = 7000, 3 = 10000, selain itu 0)}*/
+//Body Modul Fungsi Ambil Tarif Layanan
+int getTarifLayanan(int kodeLayanan) {
+    switch (kodeLayanan) {
+        case 1: return 5000;
+        case 2: return 7000;
+        case 3: return 10000;
+        default: return 0;
+    }
+}
+
+/* long hitungDiskon(int berat, long biayaAwal)
+   {Deskripsi: Fungsi mengembalikan nilai potongan diskon 10% dari biaya awal jika berat > 5 kg, selain itu 0} */
+//Body Modul Fungsi Hitung Diskon
+long hitungDiskon(int berat, long biayaAwal) {
+    if (berat > 5) {
+        return (biayaAwal * 10) / 100;
+    } else {
+        return 0;
+    }
+}
+
+/* long hitungBiaya(int kodeLayanan, int berat, long *biayaAwal, long *diskon)
+   {Deskripsi: Fungsi mengembalikan biaya akhir (biaya awal dikurangi diskon); biaya awal dan diskon juga dikirim lewat parameter} */
+//Body Modul Fungsi Hitung Biaya
+long hitungBiaya(int kodeLayanan, int berat, long *biayaAwal, long *diskon) {
+    int tarif = 0;
+    long biayaAkhir = 0;
+
+    tarif = getTarifLayanan(kodeLayanan);
+    *biayaAwal = (long)tarif * berat;
+    *diskon = hitungDiskon(berat, *biayaAwal);
+    biayaAkhir = *biayaAwal - *diskon;
+    return biayaAkhir;
+}
+
+/*bool validasiLayananCuci(int kode)
+{Deskripsi: Fungsi mengembalikan true jika kode layanan bernilai 1..3, selain itu false}*/
+//Body Modul Fungsi Validasi Layanan Cuci
+bool validasiLayananCuci(int kode) {
+    if (kode < 1 || kode > 3) {
+        return false;
+    } else {
+        return true;
+    }
+}
+
+/*bool validasiMetodePengantaran(int kode)
+{Deskripsi: Fungsi mengembalikan true jika kode metode pengantaran bernilai 1..2, selain itu false}*/
+//Body Modul Fungsi Validasi Metode Pengantaran
+bool validasiMetodePengantaran(int kode) {
+    if (kode < 1 || kode > 2) {
+        return false;
+    } else {
+        return true;
+    }
+}
+
+/*const char *getNamaLayanan(int kodeLayanan)
+{Deskripsi: Fungsi mengembalikan nama layanan sesuai kode layanan}*/
+//Body Modul Fungsi Ambil Nama Layanan
+const char *getNamaLayanan(int kodeLayanan) {
+    switch (kodeLayanan) {
+        case 1: return "Cuci Kering";
+        case 2: return "Cuci Setrika";
+        case 3: return "Express";
+        default: return "Tidak Diketahui";
+    }
+}
+
+/*const char *getNamaMetodePengantaran(int kodeMetode)
+{Deskripsi: Fungsi mengembalikan nama metode pengantaran sesuai kode metode}*/
+//Body Modul Fungsi Ambil Nama Metode Pengantaran
+const char *getNamaMetodePengantaran(int kodeMetode) {
+    switch (kodeMetode) {
+        case 1: return "Ambil Sendiri";
+        case 2: return "Antar Jemput";
+        default: return "Tidak Diketahui";
+    }
+}
+
+/*int inputLayananCuci(void)
+{Deskripsi: Fungsi mengembalikan kode layanan (1..3) yang sudah valid hasil input pengguna}*/
+//Body Modul Fungsi Input Layanan Cuci
+int inputLayananCuci(void) {
+    int layanan = 0;
+    bool selesai = false;
+    bool valid;
+
+    printf("\nPilihan Layanan:\n");
+    printf("  [1] Cuci Kering = Rp5000kg\n");
+    printf("  [2] Cuci Setrika = Rp7000kg\n");
+    printf("  [3] Express = Rp10000kg\n\n");
+    do {
+        printf("Layanan [1/2/3]: ");
+        if (scanf("%d", &layanan) != 1) {
+            layanan = 0;
+        }
+        bersihkanBuffer();
+        valid = validasiLayananCuci(layanan);
+        if (valid == true) {
+            selesai = true;
+        } else {
+            printf("[!] Pilihan Layanan tidak valid (diisi 1/2/3), silakan input ulang!\n");
+        }
+    } while (selesai == false);
+    return layanan;
+}
+
+/*int inputMetodePengantaran(void)
+{Deskripsi: Fungsi mengembalikan kode metode pengantaran (1..2) yang sudah valid hasil input pengguna}*/
+//Body Modul Fungsi Input Metode Pengantaran
+int inputMetodePengantaran(void) {
+    int pengantaran = 0;
+    bool selesai = false;
+    bool valid;
+
+    printf("\nPilihan Metode Pengantaran:\n");
+    printf("  [1] Ambil Sendiri\n");
+    printf("  [2] Antar Jemput\n\n");
+    do {
+        printf("Metode Pengantaran [1/2]: ");
+        if (scanf("%d", &pengantaran) != 1) {
+            pengantaran = 0;
+        }
+        bersihkanBuffer();
+        valid = validasiMetodePengantaran(pengantaran);
+        if (valid == true) {
+            selesai = true;
+        } else {
+            printf("[!] Pilihan Metode Pengantaran tidak valid (diisi 1/2), silakan input ulang!\n");
+        }
+    } while (selesai == false);
+    return pengantaran;
+}
+
+/* void lihatSeluruhTransaksi(const Transaksi dataTransaksi[], int jumlahData)
+   {Deskripsi: Prosedur menampilkan seluruh data transaksi dalam bentuk tabel beserta total transaksi
+   I.S.: dataTransaksi berisi jumlahData transaksi (bisa kosong)
+   F.S.: Seluruh transaksi (atau pesan data kosong) tampil di layar dan pengguna kembali ke halaman sebelumnya} */
+//Body Modul Prosedur Lihat Seluruh Transaksi
+void lihatSeluruhTransaksi(const Transaksi dataTransaksi[], int jumlahData) {
+    int i;
+
+    clearScreen();
+    printf("=============================================================================================================================\n");
+    printf("-------------------------------------------------- DAFTAR SELURUH TRANSAKSI -------------------------------------------------\n");
+    printf("=============================================================================================================================\n\n");
+
+    if (jumlahData <= 0) {
+        printf("[!] Belum ada data transaksi yang ditambahkan!\n");
+        printf("Total Transaksi: 0\n\n");
+    } else {
+        printf("-----------------------------------------------------------------------------------------------------------------------------\n");
+        printf("ID   | Nama Pelanggan  | Nomor Telepon | Layanan      | Berat (kg)  | Biaya (Rp)  | Status               | Metode Pengantaran\n");
+        printf("-----+-----------------+---------------+--------------+-------------+-------------+----------------------+-------------------\n");
+        for (i = 0; i < jumlahData; i++) {
+            tampilBarisTabelTransaksi(&dataTransaksi[i]);
+        }
+        printf("-----------------------------------------------------------------------------------------------------------------------------\n");
+        printf("Total Transaksi: %d\n\n", jumlahData);
+    }
+    printf("=============================================================================================================================\n\n");
+    printf("[1] Kembali ke halaman sebelumnya\n\n");
+    bacaPilihanMenuKembali();
+}
+
+/*void lihatTransaksiPerLayanan(const Transaksi dataTransaksi[], int jumlahData)
+{Deskripsi: Prosedur menampilkan submenu filter layanan dan memproses pilihan layanan sampai pengguna memilih kembali
+I.S.: dataTransaksi berisi jumlahData transaksi (bisa kosong)
+F.S.: Pengguna kembali ke halaman sebelumnya setelah memilih 0}*/
+//Body Modul Prosedur Lihat Transaksi per Layanan
+void lihatTransaksiPerLayanan(const Transaksi dataTransaksi[], int jumlahData) {
+    int pilihanLayanan;
+    bool selesaiSubmenu = false;
+
+    do {
+        clearScreen();
+        tampilSubmenuFilterLayanan();
+        do {
+            printf("Pilihan [1/2/3/0]: ");
+            if (scanf("%d", &pilihanLayanan) != 1) {
+                pilihanLayanan = -1;
+            }
+            bersihkanBuffer();
+            if (pilihanLayanan < 0 || pilihanLayanan > 3) {
+                printf("[!] Pilihan tidak valid (diisi 1/2/3/0), silakan input ulang!\n\n");
+            }
+        } while (pilihanLayanan < 0 || pilihanLayanan > 3);
+        switch (pilihanLayanan) {
+            case 0:
+                selesaiSubmenu = true;
+                break;
+            case 1:
+                prosesLihatPerLayanan(dataTransaksi, jumlahData, 1);
+                break;
+            case 2:
+                prosesLihatPerLayanan(dataTransaksi, jumlahData, 2);
+                break;
+            case 3:
+                prosesLihatPerLayanan(dataTransaksi, jumlahData, 3);
+                break;
+        }
+    } while (selesaiSubmenu == false);
+}
+
+/*void tampilSubmenuFilterLayanan(void)
+{Deskripsi: Prosedur menampilkan judul dan daftar pilihan filter layanan
+I.S.: Layar belum menampilkan submenu filter layanan
+F.S.: Submenu filter layanan tampil di layar}*/
+//Body Modul Prosedur Submenu Filter Layanan
+void tampilSubmenuFilterLayanan(void) {
+    printf("=============================================================================================================================\n");
+    printf("----------------------------------------------- FILTER TRANSAKSI PER LAYANAN ------------------------------------------------\n");
+    printf("=============================================================================================================================\n\n");
+    printf("[1] Cuci Kering\n");
+    printf("[2] Cuci Setrika\n");
+    printf("[3] Express\n");
+    printf("[0] Kembali ke halaman sebelumnya\n\n");
+}
+
+/*void prosesLihatPerLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan)
+{Deskripsi: Prosedur menampilkan halaman daftar transaksi untuk satu jenis layanan (tabel atau pesan data kosong)
+I.S.: kodeLayanan bernilai 1..3, dataTransaksi berisi jumlahData transaksi
+F.S.: Halaman transaksi layanan tampil di layar dan pengguna kembali ke submenu filter layanan}*/
+//Body Modul Prosedur Proses Lihat per Layanan
+void prosesLihatPerLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan) {
+    const char *namaLayanan;
+    char namaKapital[40];
+    int jumlahCocok = 0;
+    int i;
+
+    namaLayanan = getNamaLayanan(kodeLayanan);
+    for (i = 0; namaLayanan[i] != '\0'; i++) {
+        namaKapital[i] = namaLayanan[i];
+        if (namaKapital[i] >= 'a' && namaKapital[i] <= 'z') {
+            namaKapital[i] = namaKapital[i] - 32;
+        }
+    }
+    namaKapital[i] = '\0';
+
+    clearScreen();
+    printf("=============================================================================================================================\n");
+    printf("--------------------------------------------------- LAYANAN > %s ---------------------------------------------------\n", namaKapital);
+    printf("=============================================================================================================================\n\n");
+    if (jumlahData <= 0) {
+        printf("[!] Belum ada data transaksi dengan jenis layanan \"%s\"!\n", namaLayanan);
+        printf("Total Transaksi: 0\n\n");
+    } else {
+        hitungTransaksiByLayanan(dataTransaksi, jumlahData, kodeLayanan, &jumlahCocok);
+        if (jumlahCocok == 0) {
+            printf("[!] Belum ada data transaksi dengan jenis layanan \"%s\"!\n", namaLayanan);
+            printf("Total Transaksi: 0\n\n");
+        } else {
+            tampilTabelTransaksiByLayanan(dataTransaksi, jumlahData, kodeLayanan, &jumlahCocok);
+        }
+    }
+    printf("=============================================================================================================================\n\n");
+    printf("[1] Kembali ke halaman sebelumnya\n\n");
+    bacaPilihanMenuKembali();
+}
+
+/*void hitungTransaksiByLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan, int *jumlahCocok)
+{Deskripsi: Prosedur menghitung banyaknya transaksi yang memiliki layanan sesuai kodeLayanan
+I.S.: dataTransaksi berisi jumlahData transaksi, jumlahCocok sembarang
+F.S.: jumlahCocok berisi banyaknya transaksi dengan layanan kodeLayanan}*/
+//Body Modul Prosedur Hitung Transaksi per Layanan
+void hitungTransaksiByLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan, int *jumlahCocok) {
+    int i;
+
+    *jumlahCocok = 0;
+    for (i = 0; i < jumlahData; i++) {
+        if (dataTransaksi[i].layanan == kodeLayanan) {
+            (*jumlahCocok)++;
+        }
+    }
+}
+
+/*void tampilTabelTransaksiByLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan, int *jumlahCocok)
+{Deskripsi: Prosedur menampilkan tabel transaksi yang layanannya sesuai kodeLayanan beserta total transaksinya
+I.S.: dataTransaksi berisi jumlahData transaksi, jumlahCocok sembarang
+F.S.: Tabel transaksi layanan kodeLayanan tampil di layar, jumlahCocok berisi banyaknya baris yang ditampilkan}*/
+//Body Modul Prosedur Tabel Transaksi per Layanan
+void tampilTabelTransaksiByLayanan(const Transaksi dataTransaksi[], int jumlahData, int kodeLayanan, int *jumlahCocok) {
+    int i;
+
+    *jumlahCocok = 0;
+    printf("-----------------------------------------------------------------------------------------------------------------------------\n");
+    printf("ID   | Nama Pelanggan  | Nomor Telepon | Layanan      | Berat (kg)  | Biaya (Rp)  | Status               | Metode Pengantaran\n");
+    printf("-----+-----------------+---------------+--------------+-------------+-------------+----------------------+-------------------\n");
+    for (i = 0; i < jumlahData; i++) {
+        if (dataTransaksi[i].layanan == kodeLayanan) {
+            tampilBarisTabelTransaksi(&dataTransaksi[i]);
+            (*jumlahCocok)++;
+        }
+    }
+    printf("-----------------------------------------------------------------------------------------------------------------------------\n");
+    printf("Total Transaksi: %d\n\n", *jumlahCocok);
+}
+
+/*void lihatTransaksiPerMetodPengantaran(const Transaksi dataTransaksi[], int jumlahData)
+{Deskripsi: Prosedur menampilkan submenu filter metode pengantaran dan memproses pilihan sampai pengguna memilih kembali
+I.S.: dataTransaksi berisi jumlahData transaksi (bisa kosong)
+F.S.: Pengguna kembali ke halaman sebelumnya setelah memilih 0}*/
+//Body Modul Prosedur Lihat Transaksi per Metode Pengantaran
+void lihatTransaksiPerMetodPengantaran(const Transaksi dataTransaksi[], int jumlahData) {
+    int pilihanMetode;
+    bool selesaiSubmenu = false;
+
+    do {
+        clearScreen();
+        tampilSubmenuFilterMetodePengantaran();
+        do {
+            printf("Pilihan [1/2/0]: ");
+            if (scanf("%d", &pilihanMetode) != 1) {
+                pilihanMetode = -1;
+            }
+            bersihkanBuffer();
+            if (pilihanMetode < 0 || pilihanMetode > 2) {
+                printf("[!] Pilihan tidak valid (diisi 1/2/0), silakan input ulang!\n\n");
+            }
+        } while (pilihanMetode < 0 || pilihanMetode > 2);
+        switch (pilihanMetode) {
+            case 0:
+                selesaiSubmenu = true;
+                break;
+            case 1:
+                prosesLihatPerMetodePengantaran(dataTransaksi, jumlahData, 1);
+                break;
+            case 2:
+                prosesLihatPerMetodePengantaran(dataTransaksi, jumlahData, 2);
+                break;
+        }
+    } while (selesaiSubmenu == false);
+}
+
+/*void tampilSubmenuFilterMetodePengantaran(void)
+{Deskripsi: Prosedur menampilkan judul dan daftar pilihan filter metode pengantaran
+I.S.: Layar belum menampilkan submenu filter metode pengantaran
+F.S.: Submenu filter metode pengantaran tampil di layar}*/
+//Body Modul Prosedur Submenu Filter Metode Pengantaran
+void tampilSubmenuFilterMetodePengantaran(void) {
+    printf("=============================================================================================================================\n");
+    printf("----------------------------------------- FILTER TRANSAKSI PER METODE PENGANTARAN -------------------------------------------\n");
+    printf("=============================================================================================================================\n\n");
+    printf("[1] Ambil Sendiri\n");
+    printf("[2] Antar Jemput\n");
+    printf("[0] Kembali ke halaman sebelumnya\n\n");
+}
+
+/*void prosesLihatPerMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode)
+{Deskripsi: Prosedur menampilkan halaman daftar transaksi untuk satu metode pengantaran (tabel atau pesan data kosong)
+I.S.: kodeMetode bernilai 1..2, dataTransaksi berisi jumlahData transaksi
+F.S.: Halaman transaksi metode pengantaran tampil di layar dan pengguna kembali ke submenu filter metode}*/
+//Body Modul Prosedur Proses Lihat per Metode Pengantaran
+void prosesLihatPerMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode) {
+    const char *namaMetode;
+    char namaKapital[40];
+    int jumlahCocok = 0;
+    int i;
+
+    namaMetode = getNamaMetodePengantaran(kodeMetode);
+    for (i = 0; namaMetode[i] != '\0'; i++) {
+        namaKapital[i] = namaMetode[i];
+        if (namaKapital[i] >= 'a' && namaKapital[i] <= 'z') {
+            namaKapital[i] = namaKapital[i] - 32;
+        }
+    }
+    namaKapital[i] = '\0';
+
+    clearScreen();
+    printf("=============================================================================================================================\n");
+    printf("--------------------------------------------- METODE PENGANTARAN > %s --------------------------------------------\n", namaKapital);
+    printf("=============================================================================================================================\n\n");
+    if (jumlahData <= 0) {
+        printf("[!] Belum ada data transaksi dengan Metode Pengantaran \"%s\"!\n", namaMetode);
+        printf("Total Transaksi: 0\n\n");
+    } else {
+        hitungTransaksiByMetodePengantaran(dataTransaksi, jumlahData, kodeMetode, &jumlahCocok);
+        if (jumlahCocok == 0) {
+            printf("[!] Belum ada data transaksi dengan Metode Pengantaran \"%s\"!\n", namaMetode);
+            printf("Total Transaksi: 0\n\n");
+        } else {
+            tampilTabelTransaksiByMetodePengantaran(dataTransaksi, jumlahData, kodeMetode, &jumlahCocok);
+        }
+    }
+    printf("=============================================================================================================================\n\n");
+    printf("[1] Kembali ke halaman sebelumnya\n\n");
+    bacaPilihanMenuKembali();
+}
+
+/*void hitungTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode, int *jumlahCocok)
+{Deskripsi: Prosedur menghitung banyaknya transaksi yang memiliki metode pengantaran sesuai kodeMetode
+I.S.: dataTransaksi berisi jumlahData transaksi, jumlahCocok sembarang
+F.S.: jumlahCocok berisi banyaknya transaksi dengan metode pengantaran kodeMetode}*/
+//Body Modul Prosedur Hitung Transaksi per Metode Pengantaran
+void hitungTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode, int *jumlahCocok) {
+    int i;
+
+    *jumlahCocok = 0;
+    for (i = 0; i < jumlahData; i++) {
+        if (dataTransaksi[i].metodePengantaran == kodeMetode) {
+            (*jumlahCocok)++;
+        }
+    }
+}
+
+/*void tampilTabelTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode, int *jumlahCocok)
+{Deskripsi: Prosedur menampilkan tabel transaksi yang metode pengantarannya sesuai kodeMetode beserta total transaksinya
+I.S.: dataTransaksi berisi jumlahData transaksi, jumlahCocok sembarang
+F.S.: Tabel transaksi metode kodeMetode tampil di layar, jumlahCocok berisi banyaknya baris yang ditampilkan}*/
+//Body Modul Prosedur Tabel Transaksi per Metode Pengantaran
+void tampilTabelTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], int jumlahData, int kodeMetode, int *jumlahCocok) {
+    int i;
+
+    *jumlahCocok = 0;
+    printf("-----------------------------------------------------------------------------------------------------------------------------\n");
+    printf("ID   | Nama Pelanggan  | Nomor Telepon | Layanan      | Berat (kg)  | Biaya (Rp)  | Status               | Metode Pengantaran\n");
+    printf("-----+-----------------+---------------+--------------+-------------+-------------+----------------------+-------------------\n");
+    for (i = 0; i < jumlahData; i++) {
+        if (dataTransaksi[i].metodePengantaran == kodeMetode) {
+            tampilBarisTabelTransaksi(&dataTransaksi[i]);
+            (*jumlahCocok)++;
+        }
+    }
+    printf("-----------------------------------------------------------------------------------------------------------------------------\n");
+    printf("Total Transaksi: %d\n\n", *jumlahCocok);
+}
