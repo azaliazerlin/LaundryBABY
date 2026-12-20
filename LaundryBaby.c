@@ -435,9 +435,9 @@ void tulisBarisTransaksi(FILE *fileDataLaundry, Transaksi trx) {
 I.S.: Sisa karakter yang tidak diperlukan belum terhapus
 F.S.: Sisa karakter yang tidak diperlukan sudah terhapus}**/
 void bersihkanBuffer(void) {
-    int ch = getchar(); //getchar() berfungsi mengambil 1 karakter paling depan yang sedang mengantre di buffer stdin, lalu mengeluarkannya dari buffer
-    while (ch != '\n' && ch != EOF) {
-        ch = getchar();
+    int karakter = getchar(); //getchar() berfungsi mengambil 1 karakter paling depan yang sedang mengantre di buffer stdin, lalu mengeluarkannya dari buffer
+    while (karakter != '\n' && karakter != EOF) {
+        karakter = getchar();
     }
 }
 
@@ -553,9 +553,9 @@ void inputNamaPelanggan(char *output, size_t ukuran) {
     do {
         printf("Nama Pelanggan: ");
         if (fgets(output, (int)ukuran, stdin) != NULL) {
-            size_t len = strlen(output);
-            if (len > 0 && output[len - 1] == '\n') {
-                output[len - 1] = '\0';
+            size_t panjangTeks = strlen(output);
+            if (panjangTeks > 0 && output[panjangTeks - 1] == '\n') {
+                output[panjangTeks - 1] = '\0';
             } else {
                 bersihkanBuffer();
             }
@@ -589,9 +589,9 @@ void inputNoTelpPelanggan(char *output, size_t ukuran) {
     do {
         printf("Nomor telepon: ");
         if (fgets(output, (int)ukuran, stdin) != NULL) {
-            size_t len = strlen(output);
-            if (len > 0 && output[len - 1] == '\n') {
-                output[len - 1] = '\0';
+            size_t panjangTeks = strlen(output);
+            if (panjangTeks > 0 && output[panjangTeks - 1] == '\n') {
+                output[panjangTeks - 1] = '\0';
             } else {
                 bersihkanBuffer();
             }
@@ -620,22 +620,22 @@ void inputNoTelpPelanggan(char *output, size_t ukuran) {
 //Body Modul Fungsi Input Berat Cucian
 /**{Deskripsi: Fungsi mengembalikan nilai integer yang merepresentasikan berat cucian}**/
 int inputBeratCucian(void) {
-    char buf[32];
+    char teksBerat[32];
     bool selesai = false;
     int berat = 0;
     do {
         printf("Berat (kg): ");
-        if (fgets(buf, sizeof(buf), stdin) != NULL) {
-            size_t len = strlen(buf);
-            if (len > 0 && buf[len - 1] == '\n') {
-                buf[len - 1] = '\0';
+        if (fgets(teksBerat, sizeof(teksBerat), stdin) != NULL) {
+            size_t panjangTeks = strlen(teksBerat);
+            if (panjangTeks > 0 && teksBerat[panjangTeks - 1] == '\n') {
+                teksBerat[panjangTeks - 1] = '\0';
             } else {
                 bersihkanBuffer();
             }
         } else {
-            buf[0] = '\0';
+            teksBerat[0] = '\0';
         }
-        int valid = validasiBeratCucian(buf);
+        int valid = validasiBeratCucian(teksBerat);
         switch (valid) {
             case 1:
                 printf("Berat cucian tidak valid. Minimal 1 kg dan maksimal 1000 kg.\n");
@@ -647,7 +647,7 @@ int inputBeratCucian(void) {
                 printf("Berat tidak valid. Tidak boleh diawali angka 0.\n");
                 break;
             case 4:
-                berat = (int)strtol(buf, NULL, 10);
+                berat = (int)strtol(teksBerat, NULL, 10);
                 selesai = true;
                 break;
         }
@@ -674,12 +674,12 @@ int validasiNama(const char *nama) {
     size_t panjang = strlen(nama);
     int jumlahHuruf = 0;
     for (size_t i = 0; i < panjang; i++) {
-        unsigned char c = (unsigned char)nama[i];
-        if (c == ' ') {
+        unsigned char karakter = (unsigned char)nama[i];
+        if (karakter == ' ') {
             if (i + 1 < panjang && (unsigned char)nama[i + 1] == ' ') {
                 return 2; // dua spasi berurutan (TC013)
             }
-        } else if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
+        } else if ((karakter >= 'A' && karakter <= 'Z') || (karakter >= 'a' && karakter <= 'z')) {
             jumlahHuruf++;
         } else {
             return 3; // angka, simbol, tanda baca, '|', '\r', '\n' (TC014-TC018)
@@ -748,9 +748,9 @@ int validasiBeratCucian(const char *berat) {
     if (berat[0] == '0') {
         return 3;
     }
-    char *endPtr = NULL;
-    long nilai = strtol(berat, &endPtr, 10);
-    if (endPtr == berat || *endPtr != '\0' || nilai < 1 || nilai > 1000) {
+    char *akhirBaca = NULL;
+    long nilai = strtol(berat, &akhirBaca, 10);
+    if (akhirBaca == berat || *akhirBaca != '\0' || nilai < 1 || nilai > 1000) {
         return 1;
     }
     return 4;
@@ -782,9 +782,9 @@ bool validasiFieldTransaksi(Transaksi trx) {
     if (!validasiLayananCuci(trx.layanan)) {
         return false;
     }
-    char bufBerat[16];
-    snprintf(bufBerat, sizeof(bufBerat), "%d", trx.berat);
-    if (validasiBeratCucian(bufBerat) != 4) {
+    char teksBerat[16];
+    snprintf(teksBerat, sizeof(teksBerat), "%d", trx.berat);
+    if (validasiBeratCucian(teksBerat) != 4) {
         return false;
     }
 
@@ -855,8 +855,8 @@ void pisahkanField(const char *baris, char *id, char *nama, char *noTelp, int *l
     int indeksHuruf = 0;
     int jumlahPipe = 0;
     for (int i = 0; baris[i] != '\0'; i++) {
-        char c = baris[i];
-        if (c == '|') {
+        char karakter = baris[i];
+        if (karakter == '|') {
             kolom[indeksKolom][indeksHuruf] = '\0';
             jumlahPipe++;
             indeksKolom++;
@@ -866,7 +866,7 @@ void pisahkanField(const char *baris, char *id, char *nama, char *noTelp, int *l
             }
         } else {
             if (indeksHuruf < 63) {
-                kolom[indeksKolom][indeksHuruf] = c;
+                kolom[indeksKolom][indeksHuruf] = karakter;
                 indeksHuruf++;
             }
         }
