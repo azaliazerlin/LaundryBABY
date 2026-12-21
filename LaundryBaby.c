@@ -555,25 +555,36 @@ char *formatID(const char *prefix, int nomorUrut) {
     return hasilID;
 }
 
-//Body Modul prosedur Input Nama Pelanggan
-/**{Deskripsi: Prosedur membaca dan memvalidasi nama pelanggan
-I.S.: Nama pelanggan belum terbaca dan tervalidasi
-F.S.: Nama pelanggan sudah terbaca dan tervalidasi}**/
 void inputNamaPelanggan(char *output, size_t ukuran) {
     bool selesai = false;
+    char buffer[128];
+
     do {
+        bool terpotong = false;
+        buffer[0] = '\0';
+
         printf("Nama Pelanggan: ");
-        if (fgets(output, (int)ukuran, stdin) != NULL) {
-            size_t panjangTeks = strlen(output);
-            if (panjangTeks > 0 && output[panjangTeks - 1] == '\n') {
-                output[panjangTeks - 1] = '\0';
+        if (fgets(buffer, (int)sizeof(buffer), stdin) != NULL) {
+            size_t panjangTeks = strlen(buffer);
+            if (panjangTeks > 0 && buffer[panjangTeks - 1] == '\n') {
+                buffer[panjangTeks - 1] = '\0';
+                if (panjangTeks > 1 && buffer[panjangTeks - 2] == '\r') {
+                    buffer[panjangTeks - 2] = '\0';
+                }
             } else {
+                terpotong = true;
                 bersihkanBuffer();
             }
         } else {
-            output[0] = '\0';
+            buffer[0] = '\0';
         }
-        int valid = validasiNama(output);
+
+        if (terpotong) {
+            printf("Nama pelanggan tidak valid. Nama pelanggan harus berisi minimal 3 huruf (spasi tidak dihitung)\n dan maksimal 15 karakter (termasuk spasi). Silakan input ulang!\n");
+            continue;
+        }
+
+        int valid = validasiNama(buffer);
         switch (valid) {
             case 1:
                 printf("Nama pelanggan tidak valid. Nama pelanggan harus berisi minimal 3 huruf (spasi tidak dihitung)\n dan maksimal 15 karakter (termasuk spasi). Silakan input ulang!\n");
@@ -585,6 +596,9 @@ void inputNamaPelanggan(char *output, size_t ukuran) {
                 printf("Nama pelanggan tidak valid. Nama pelanggan hanya boleh mengandung huruf, tanpa angka, tanda\n baca, dan simbol apa pun. Silakan input ulang!\n");
                 break;
             case 4:
+                if (output != NULL && ukuran > 0) {
+                    snprintf(output, ukuran, "%s", buffer);
+                }
                 selesai = true;
                 break;
         }
@@ -597,20 +611,34 @@ I.S.: Nomor telepon pelanggan belum terbaca dan tervalidasi
 F.S.: Nomor telepon pelanggan sudah terbaca dan tervalidasi}**/
 void inputNoTelpPelanggan(char *output, size_t ukuran) {
     bool selesai = false;
+    char buffer[128];
+
     do {
+        bool terpotong = false;
+        buffer[0] = '\0';
+
         printf("Nomor telepon: ");
-        if (fgets(output, (int)ukuran, stdin) != NULL) {
-            size_t panjangTeks = strlen(output);
-            if (panjangTeks > 0 && output[panjangTeks - 1] == '\n') {
-                output[panjangTeks - 1] = '\0';
+        if (fgets(buffer, (int)sizeof(buffer), stdin) != NULL) {
+            size_t panjangTeks = strlen(buffer);
+            if (panjangTeks > 0 && buffer[panjangTeks - 1] == '\n') {
+                buffer[panjangTeks - 1] = '\0';
+                if (panjangTeks > 1 && buffer[panjangTeks - 2] == '\r') {
+                    buffer[panjangTeks - 2] = '\0';
+                }
             } else {
+                terpotong = true;
                 bersihkanBuffer();
             }
         } else {
-            output[0] = '\0';
+            buffer[0] = '\0';
         }
 
-        int valid = validasiNoTelp(output);
+        if (terpotong) {
+            printf("Nomor telepon tidak valid. Nomor telepon harus diisi dengan minimal 10 digit angka dan\n maksimal 13 digit angka. Silakan input ulang!\n");
+            continue;
+        }
+
+        int valid = validasiNoTelp(buffer);
         switch (valid) {
             case 1:
                 printf("Nomor telepon tidak valid. Nomor telepon harus diisi dengan minimal 10 digit angka dan\n maksimal 13 digit angka. Silakan input ulang!\n");
@@ -622,6 +650,9 @@ void inputNoTelpPelanggan(char *output, size_t ukuran) {
                 printf("Nomor telepon tidak valid. Nomor telepon harus diawali angka nol. Silakan input ulang!\n");
                 break;
             case 4:
+                if (output != NULL && ukuran > 0) {
+                    snprintf(output, ukuran, "%s", buffer);
+                }
                 selesai = true;
                 break;
         }
@@ -728,29 +759,21 @@ Syarat valid nomor telepon adalah:
 4. Minimal 10 digit dan maksimal 13 digit}**/
 int validasiNoTelp(const char *noTelp) {
     if (noTelp == NULL || noTelp[0] == '\0') {
-        return 1; // kosong / NULL
+        return 1;
     }
-
     size_t panjang = strlen(noTelp);
-
-    // Cek karakter non-digit terlebih dahulu (sesuai urutan return 2)
     for (size_t i = 0; i < panjang; i++) {
         if (noTelp[i] < '0' || noTelp[i] > '9') {
             return 2;
         }
     }
-
-    // Cek awalan 0 (sesuai return 3)
     if (noTelp[0] != '0') {
         return 3;
     }
-
-    // Cek panjang 10-13 digit (sesuai return 1)
     if (panjang < 10 || panjang > 13) {
         return 1;
     }
-
-    return 4; // valid
+    return 4;
 }
 
 //Body Modul Fungsi Validasi Berat Cucian
