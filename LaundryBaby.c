@@ -362,6 +362,7 @@ int main(void) {
                 tampilMenu();
                 break;
             case 6:
+                hitungRekapitulasiSelesai(dataTransaksi, jumlahData, &rekapSelesai);
                 lihatRekapitulasiSelesai(dataTransaksi, jumlahData, rekapSelesai);
                 tampilMenu();
                 break;
