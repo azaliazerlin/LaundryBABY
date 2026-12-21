@@ -576,13 +576,13 @@ void inputNamaPelanggan(char *output, size_t ukuran) {
         int valid = validasiNama(output);
         switch (valid) {
             case 1:
-                printf("Nama pelanggan tidak valid. Minimal 3 huruf (tanpa spasi) dan maksimal 15 karakter.\n");
+                printf("Nama pelanggan tidak valid. Nama pelanggan harus berisi minimal 3 huruf (spasi tidak dihitung)\n dan maksimal 15 karakter (termasuk spasi). Silakan input ulang!\n");
                 break;
             case 2:
-                printf("Nama pelanggan tidak valid. Tidak boleh diawali/diakhiri spasi atau ada spasi ganda.\n");
+                printf("Nama pelanggan tidak valid. Nama pelanggan tidak boleh diawali dengan spasi, diakhiri dengan\n spasi, dan mengandung lebih dari satu spasi berurutan. Silakan input ulang!\n");
                 break;
             case 3:
-                printf("Nama pelanggan tidak valid. Hanya boleh huruf dan spasi.\n");
+                printf("Nama pelanggan tidak valid. Nama pelanggan hanya boleh mengandung huruf, tanpa angka, tanda\n baca, dan simbol apa pun. Silakan input ulang!\n");
                 break;
             case 4:
                 selesai = true;
@@ -613,13 +613,13 @@ void inputNoTelpPelanggan(char *output, size_t ukuran) {
         int valid = validasiNoTelp(output);
         switch (valid) {
             case 1:
-                printf("Nomor telepon tidak valid. Harus 10-13 digit angka.\n");
+                printf("Nomor telepon tidak valid. Nomor telepon harus diisi dengan minimal 10 digit angka dan\n maksimal 13 digit angka. Silakan input ulang!\n");
                 break;
             case 2:
-                printf("Nomor telepon tidak valid. Hanya boleh angka 0-9.\n");
+                printf("Nomor telepon tidak valid. Nomor telepon hanya boleh mengandung angka 0-9, tanpa huruf,\n spasi, tanda baca, dan simbol apa pun. Silakan input ulang!\n");
                 break;
             case 3:
-                printf("Nomor telepon tidak valid. Harus diawali angka 0.\n");
+                printf("Nomor telepon tidak valid. Nomor telepon harus diawali angka nol. Silakan input ulang!\n");
                 break;
             case 4:
                 selesai = true;
@@ -649,13 +649,13 @@ int inputBeratCucian(void) {
         int valid = validasiBeratCucian(teksBerat);
         switch (valid) {
             case 1:
-                printf("Berat cucian tidak valid. Minimal 1 kg dan maksimal 1000 kg.\n");
+                printf("Berat cucian tidak valid. Berat harus diisi dengan bilangan bulat positif, minimal 1 kg\n dan maksimal 1000 kg. Silakan input ulang!\n");
                 break;
             case 2:
-                printf("Berat tidak valid. Hanya boleh angka bulat positif.\n");
+                printf("Berat tidak valid. Berat hanya boleh mengandung bilangan bulat positif, tanpa huruf,\n spasi, tanda baca, dan simbol apa pun. Silakan input ulang!\n");
                 break;
             case 3:
-                printf("Berat tidak valid. Tidak boleh diawali angka 0.\n");
+                printf("Berat tidak valid. Berat tidak boleh diawali angka\n nol. Silakan input ulang!\n");
                 break;
             case 4:
                 berat = (int)strtol(teksBerat, NULL, 10);
