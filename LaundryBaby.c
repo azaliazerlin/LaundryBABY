@@ -1321,7 +1321,7 @@ long hitungDiskon(int berat, long biayaAwal) {
 
 //Body Modul Fungsi Hitung Biaya
 /**{Deskripsi: Fungsi mengembalikan biaya akhir (biaya awal dikurangi diskon); biaya awal dan diskon juga dikirim lewat parameter}**/
-long hitungBiaya(int kodeLayanan, int berat, long *biayaAwal, long *diskon) {
+long hitungBiaya(int kodeLayanan, int berat, long *biayaAwal, long *diskon, biayaBayar) {
     int tarif = 0;
     long biayaAkhir = 0;
 
