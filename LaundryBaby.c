@@ -338,6 +338,9 @@ int main(void) {
         readPilihanMenu(&pilihanMenu);
         bersihkanBuffer();
         switch (pilihanMenu) {
+            default:
+                printPesanKegagalan();
+                break;
             case 1:
                 tambahTransaksiBaru(dataTransaksi, &jumlahData);
                 tampilMenu();
@@ -365,9 +368,6 @@ int main(void) {
             case 7:
                 keluarProgram();
                 selesai = true;
-                break;
-            default:
-                printPesanKegagalan();
                 break;
         }
     } while (selesai == false);
@@ -1093,6 +1093,7 @@ void clearScreen(void) {
 I.S.: Program masih berjalan dan menampilkan menu utama
 F.S.: Program laundry ditutup dengan pesan penutup}**/
 void keluarProgram(void) {
+    clearScreen();
     printf("=============================================================================================================================\n");
     printf("------------------------------------------------------ SESI SELESAI ---------------------------------------------------------\n");
     printf("=============================================================================================================================\n");
