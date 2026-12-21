@@ -516,13 +516,12 @@ void tampilBiayaDanDiskon(long biayaAwal, long diskon, long biayaBayar) {
 //Body Modul Fungsi Menu Tambah Transaksi Baru
 /**{Deskripsi: Fungsi mengembalikan nilai true jika pengguna ingin input transaksi lain dan mengembalikan nilai false jika pengguna ingin kembali ke halaman sebelumnya}**/
 bool menuTambahTransaksiBaru(void) {
-    bool ulangi ;
+    bool ulangi = false;
     int pilihan;
-    bool selesai = false;
     bool valid;
+    printf("[1] Input transaksi lagi\n");
+    printf("[2] Kembali ke halaman sebelumnya\n");
     do {
-        printf("[1] Input transaksi lagi\n");
-        printf("[2] Kembali ke halaman sebelumnya\n");
         printf("Pilihan [1/2]: ");
         scanf("%d", &pilihan);
         bersihkanBuffer();
@@ -530,13 +529,13 @@ bool menuTambahTransaksiBaru(void) {
         if (valid == true) {
             if (pilihan == 1) {
                 ulangi = true;
-                selesai = false;
             } else {
                 ulangi = false;
-                selesai = true;
             }
+        } else {
+            printf("[!] Pilihan menu tidak valid (diisi 1/2), silakan input ulang!");
         }
-    } while (selesai == false);
+    } while (valid == false);
     return ulangi;
 }
 
@@ -775,7 +774,9 @@ bool validasiMenuTambahTransaksi(int pilihan) {
     if (pilihan == 1 || pilihan == 2) {
         return true;
     }
-    return false;
+    else {
+        return false;
+    }
 }
 
 //Body Modul Fungsi Validasi Field Transaksi
