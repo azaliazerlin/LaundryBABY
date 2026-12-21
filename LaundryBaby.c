@@ -5,9 +5,21 @@
 #include <string.h>
 
 //Deklarasi Variabel Global
-int MAX = 500;
-typedef struct {char id[5]; char nama[16]; char noTelp[14]; int layanan; int berat; long biaya; int status; int metodePengantaran;} Transaksi;
-typedef struct {int totalTransaksiSelesai; int totalTransaksiDiskon; int totalBeratSelesai; long totalPendapatanSelesai;} Rekapitulasi;
+const int MAX = 500;
+typedef struct {char id[5]; 
+                char nama[16]; 
+                char noTelp[14]; 
+                int layanan; 
+                int berat; 
+                long biaya; 
+                int status; 
+                int metodePengantaran;
+            } Transaksi;
+typedef struct {int totalTransaksiSelesai; 
+                int totalTransaksiDiskon; 
+                int totalBeratSelesai; 
+                long totalPendapatanSelesai;
+            } Rekapitulasi;
 
 //Deklarasi Header Modul
 //Azalia
