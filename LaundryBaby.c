@@ -235,7 +235,7 @@ int getTarifLayanan(int kodeLayanan);
 long hitungDiskon(int berat, long biayaAwal);
 /**{Deskripsi: Fungsi mengembalikan nilai potongan diskon 10% dari biaya awal jika berat > 5 kg, selain itu 0}**/
 
-long hitungBiaya(int kodeLayanan, int berat, long *biayaAwal, long *diskon);
+long hitungBiaya(int kodeLayanan, int berat, long *biayaAwal, long *diskon, long *biayaBayar);
 /**{Deskripsi: Fungsi mengembalikan biaya akhir (biaya awal dikurangi diskon); biaya awal dan diskon juga dikirim lewat parameter}**/
 
 bool validasiLayananCuci(int kode);
@@ -1050,7 +1050,7 @@ void keluarProgram(void) {
 I.S.: Tidak ada data transaksi yang dimuat ke dalam array dan jumlahData belum diisi
 F.S.: Data transaksi dimuat ke dalam array dan jumlahData diisi, jika file belum ada maka akan dipanggil fungsi buatFileBaru}**/
 void updateStatusTransaksi(Transaksi dataTransaksi[], int jumlahData, Rekapitulasi *rekapSelesai) {
-    integer pilihanStatus;
+    int pilihanStatus;
     bool selesaiSubmenu = false;
     do {
         clearScreen();
@@ -1088,14 +1088,13 @@ void updateStatusTransaksi(Transaksi dataTransaksi[], int jumlahData, Rekapitula
 I.S.: Data transaksi belum terupdate
 F.S.: Data transaksi sudah terupdate dan}**/
 void prosesUpdatePerStatusAwal(Transaksi dataTransaksi[], int jumlahData, int statusAwal, Rekapitulasi *rekapSelesai) {
-    char namasStatusAwal[21];
+    const char *namaStatusAwal = getNamaStatus(statusAwal);
     bool updateLagi = true;
     bool batalKeSebelumnya;
     int jumlahCocok, idxTarget, statusLama, statusBaru;
     char idTarget[10];
-    namaStatusAwal = getNamaStatus(statusAwal);
     do {
-        batalkeSebelumnya = false;
+        batalKeSebelumnya = false;
         clearScreen();
         printf("=============================================================================================================================\n");
         printf("------------------------------------------------- UPDATE STATUS TRANSAKSI ---------------------------------------------------\n");
@@ -1321,7 +1320,7 @@ long hitungDiskon(int berat, long biayaAwal) {
 
 //Body Modul Fungsi Hitung Biaya
 /**{Deskripsi: Fungsi mengembalikan biaya akhir (biaya awal dikurangi diskon); biaya awal dan diskon juga dikirim lewat parameter}**/
-long hitungBiaya(int kodeLayanan, int berat, long *biayaAwal, long *diskon, biayaBayar) {
+long hitungBiaya(int kodeLayanan, int berat, long *biayaAwal, long *diskon, long *biayaBayar) {
     int tarif = 0;
     long biayaAkhir = 0;
 
