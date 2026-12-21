@@ -906,8 +906,8 @@ int cariIndeksByIDDanStatus(const Transaksi dataTransaksi[], int jumlahData, con
         if (strcmp(dataTransaksi[i].id, idTarget) == 0 && dataTransaksi[i].status == statusAwal) {
             return i;
         }
-        return -1;
     }
+    return -1;
 }
 
 //Body Modul Fungsi Validasi Status Baru
@@ -948,7 +948,7 @@ int inputStatusBaru(int statusSaatIni) {
 //Body Modul Fungsi Menu Lanjut Update Status
 /**{Deskripsi: Fungsi mengembalikan nilai boolean untuk menentukan kelanjutan update status}**/
 bool menuLanjutUpdateStatusAwal(const char *namaStatusAwal) {
-    bool ulangi, selesai = false;
+    bool ulangi = false, selesai = false;
     int pilihan;
     printf("=============================================================================================================================\n\n");
     printf("[1] Update status transaksi lain dengan status awal %s\n", namaStatusAwal);
@@ -966,7 +966,7 @@ bool menuLanjutUpdateStatusAwal(const char *namaStatusAwal) {
         } else {
             printf("[!] Pilihan menu tidak valid (diisi 1/2), silakan input ulang!\n");
         }
-    } while (selesai == true);
+    } while (selesai == false);
     return ulangi;
 }
 
@@ -1003,7 +1003,7 @@ void tampilMenu(void) {
 //Body Modul Prosedur Tampil Input Pilihan Menu
 /**{Deskripsi: prosedur menampilkan opsi pilihan menu yang dapat dipilih
 I.S.: Layar belum memberikan apa yang bisa dimasukkan oleh pengguna untuk memilih opsi
-F.S.: Layar menampilkan opsi pilihan menu dengan angka yang dapat diketik ulang berdasarkan keinginan pelanggan}**/
+F.S.: Layar menampilkan opsi pilihan menu dengan angka yang dapat diketik ulang berdasarkan keinginan pengguna}**/
 void tampilInputPilihanMenu(void) {
     printf("Masukkan pilihan menu [1/2/3/4/5/6/7]: ");
 }
@@ -1013,11 +1013,12 @@ void tampilInputPilihanMenu(void) {
 I.S.: Layar belum bisa membaca input pilihan menu dari pengguna
 F.S.: Layar sudah bisa membaca input pilihan menu dari pengguna}**/
 void readPilihanMenu(int *pilihan) {
-    scanf("%d\n", pilihan);
+    scanf("%d", pilihan);
+    bersihkanBuffer();
 }
 
 //Body Modul Prosedur Pesan Kegagalan
-/**{Deskripsi: prosedur sebagai validasi apabila input pilihan menu tidak valid
+/**{Deskripsi: prosedur pesan kegagalan apabila input pilihan menu tidak valid
 I.S.: Ketika ada kesalahan input dari pengguna, layar belum menampilkan pesan kesalahan
 F.S.: Layar menampilkan pesan kesalahan ketika terjadi kesalahan input}**/
 void printPesanKegagalan(void) {
@@ -1046,9 +1047,9 @@ void keluarProgram(void) {
 }
 
 //Body Modul Prosedur Update Status Transaksi
-/**{Deskripsi: prosedur untuk memuat data transaksi dari file eksternal (data.laundry.txt) ke dalam array dan mengisi jumlahData juga memanggil buatFileBaru jika file belum ada
-I.S.: Tidak ada data transaksi yang dimuat ke dalam array dan jumlahData belum diisi
-F.S.: Data transaksi dimuat ke dalam array dan jumlahData diisi, jika file belum ada maka akan dipanggil fungsi buatFileBaru}**/
+/**{Deskripsi: prosedur untuk menampilkan submenu update status transaksi, membaca pilihan status awal dari pengguna, lalu memanggil prosesUpdatePerStatusAwal sesuai pilihan tersebut hingga pengguna memilih kembali
+I.S.: Submenu update status belum ditampilkan dan pengguna belum memilih status awal transaksi
+F.S.: Pengguna telah memilih kembali (0) dan program kembali ke menu utama; status transaksi yang dipilih pengguna (jika ada) sudah terupdate}**/
 void updateStatusTransaksi(Transaksi dataTransaksi[], int jumlahData, Rekapitulasi *rekapSelesai) {
     int pilihanStatus;
     bool selesaiSubmenu = false;
@@ -1062,7 +1063,7 @@ void updateStatusTransaksi(Transaksi dataTransaksi[], int jumlahData, Rekapitula
             if (pilihanStatus < 0 || pilihanStatus > 4) {
                 printf("[!] Pilihan tidak valid (diisi 1/2/3/4/0), silakan input ulang!\n\n");
             }
-        } while (pilihanStatus >= 0 || pilihanStatus <= 4);
+        } while (pilihanStatus < 0 || pilihanStatus > 4);
         switch (pilihanStatus) {
             case 0:
                 selesaiSubmenu = true;
@@ -1084,17 +1085,19 @@ void updateStatusTransaksi(Transaksi dataTransaksi[], int jumlahData, Rekapitula
 }
 
 //Body Modul Prosedur Proses Update per Status Awal
-/**{Deskripsi: prosedur untuk mengupdate status transaksi berdasarkan status awal yang dipilih oleh pengguna
-I.S.: Data transaksi belum terupdate
-F.S.: Data transaksi sudah terupdate dan}**/
+/**{Deskripsi: prosedur untuk menampilkan daftar transaksi berdasarkan status awal, membaca ID transaksi dan status baru dari pengguna, lalu mengubah status transaksi tersebut serta menyimpannya ke file
+I.S.: Transaksi dengan status awal yang dipilih belum diubah statusnya
+F.S.: Status transaksi yang dipilih sudah berubah menjadi status baru, data tersimpan ke file, dan rekapitulasi diperbarui jika status Selesai terlibat; jika pengguna membatalkan atau tidak ada data, data tidak berubah}**/
 void prosesUpdatePerStatusAwal(Transaksi dataTransaksi[], int jumlahData, int statusAwal, Rekapitulasi *rekapSelesai) {
-    const char *namaStatusAwal = getNamaStatus(statusAwal);
+    char namaStatusAwal[21];
     bool updateLagi = true;
     bool batalKeSebelumnya;
     int jumlahCocok, idxTarget, statusLama, statusBaru;
     char idTarget[10];
+    strcpy(namaStatusAwal, getNamaStatus(statusAwal));
     do {
         batalKeSebelumnya = false;
+        idxTarget = -1;
         clearScreen();
         printf("=============================================================================================================================\n");
         printf("------------------------------------------------- UPDATE STATUS TRANSAKSI ---------------------------------------------------\n");
@@ -1106,6 +1109,7 @@ void prosesUpdatePerStatusAwal(Transaksi dataTransaksi[], int jumlahData, int st
             printf("=============================================================================================================================\n\n");
             printf("[1] Kembali ke halaman sebelumnya\n\n");
             bacaPilihanMenuKembali();
+            updateLagi = false;
         } else {
             hitungTransaksiByStatus(dataTransaksi, jumlahData, statusAwal, &jumlahCocok);
             if (jumlahCocok == 0) {
@@ -1114,11 +1118,12 @@ void prosesUpdatePerStatusAwal(Transaksi dataTransaksi[], int jumlahData, int st
                 printf("=============================================================================================================================\n\n");
                 printf("[1] Kembali ke halaman sebelumnya\n\n");
                 bacaPilihanMenuKembali();
+                updateLagi = false;
             } else {
                 tampilTabelTransaksiByStatus(dataTransaksi, jumlahData, statusAwal, &jumlahCocok);
                 do {
                     printf("Pilih ID transaksi yang ingin diupdate statusnya [Contoh: L001, 0 untuk kembali ke halaman sebelumnya]: ");
-                    scanf("%s", idTarget);
+                    scanf("%9s", idTarget);
                     bersihkanBuffer();
                     if (strcmp(idTarget, "0") == 0) {
                         batalKeSebelumnya = true;
@@ -1129,7 +1134,7 @@ void prosesUpdatePerStatusAwal(Transaksi dataTransaksi[], int jumlahData, int st
                             printf("[!] ID transaksi tidak ditemukan pada daftar berstatus \"%s\", silakan input ulang!\n", namaStatusAwal);
                         }
                     }
-                } while (batalKeSebelumnya == false || idxTarget != -1);
+                } while (batalKeSebelumnya == false && idxTarget == -1);
                 if (batalKeSebelumnya == false) {
                     statusLama = dataTransaksi[idxTarget].status;
                     printf("\nTransaksi terpilih: %s - %s (Status saat ini: %s)\n", dataTransaksi[idxTarget].id, dataTransaksi[idxTarget].nama, getNamaStatus(statusLama));
@@ -1139,10 +1144,11 @@ void prosesUpdatePerStatusAwal(Transaksi dataTransaksi[], int jumlahData, int st
                     if (statusBaru == 4 || statusLama == 4) {
                         hitungRekapitulasiSelesai(dataTransaksi, jumlahData, rekapSelesai);
                     }
+                    updateLagi = menuLanjutUpdateStatusAwal(namaStatusAwal);
                 }
             }
         }
-    } while (updateLagi == false);
+    } while (updateLagi == true);
 }
 
 //Body Modul Prosedur Submenu Update Status
@@ -1202,6 +1208,7 @@ void bacaPilihanMenuKembali(void) {
     do {
         printf("Pilihan [1]: ");
         scanf("%d", &pilihan);
+        bersihkanBuffer();
         if (pilihan == 1) {
             selesai = true;
         } else {
@@ -1221,7 +1228,7 @@ void tampilBarisTabelTransaksi(Transaksi trx) {
     strcpy(namaLayanan, getNamaLayanan(trx.layanan));
     strcpy(namaStatus, getNamaStatus(trx.status));
     strcpy(namaMetode, getNamaMetodePengantaran(trx.metodePengantaran));
-    printf("%-4s | %-15s | %-13s | %-12s | %-11d | %-11d | %-20s | %s\n",
+    printf("%-4s | %-15s | %-13s | %-12s | %-11d | %-11ld | %-20s | %s\n",
         trx.id,
         trx.nama,
         trx.noTelp,
@@ -1284,15 +1291,15 @@ void lihatRekapitulasiSelesai(const Transaksi dataTransaksi[], int jumlahData, R
 }
 
 //Body Modul Prosedur Ringkasan Rekapitulasi
-/**{Deskripsi: <apa yang dilakukan oleh prosedur>
-I.S.: <keadaan awal variabel yang mau diubah>
-F.S.: <keadaan akhir variabel setelah diubah>}**/
+/**{Deskripsi:Prosedur menampilkan ringkasan dari rekapitulasi yang berisikan total dari transaksi, transaksi setelah diskon, berat transaksi, dan total pendapatan. 
+I.S.: Ringkasan rekapitulasi transaksi selesai belum ditampilkan
+F.S.: Ringkasan rekapitulasi transaksi selesai telah ditampilkan}**/
 void tampilRingkasanRekapitulasiSelesai(Rekapitulasi rekapSelesai) {
     printf("-----------------------------------------------------------------------------------------------------------------------------\n");
     printf("Total Transaksi Selesai: %d\n", rekapSelesai.totalTransaksiSelesai);
     printf("Total Transaksi dengan Diskon: %d\n", rekapSelesai.totalTransaksiDiskon);
-    printf("Total Berat Transaksi Selesai: %.2f kg\n", rekapSelesai.totalBeratSelesai);
-    printf("Total Pendapatan dari Transaksi Selesai: Rp %.2f\n", rekapSelesai.totalPendapatanSelesai);
+    printf("Total Berat Transaksi Selesai: %d kg\n", rekapSelesai.totalBeratSelesai);
+    printf("Total Pendapatan dari Transaksi Selesai: Rp %ld\n", rekapSelesai.totalPendapatanSelesai);
     printf("-----------------------------------------------------------------------------------------------------------------------------\n\n");
 }
 
