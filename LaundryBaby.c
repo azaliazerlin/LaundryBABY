@@ -509,7 +509,7 @@ I.S.: Biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang p
 F.S.: Biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang perlu dibayarkan sudah ditampilkan ke layar}**/
 void tampilBiayaDanDiskon(long biayaAwal, long diskon, long biayaBayar) {
     printf("Biaya (Rp): %ld\n", biayaAwal);
-    printf("Diskon yang didapatkan (10% dari biaya, Rp): %ld\n", diskon);
+    printf("Diskon yang didapatkan (10%% dari biaya, Rp): %ld\n", diskon);
     printf("Biaya yang dibayarkan (Rp): %ld\n\n", biayaBayar);
 }
 
@@ -1347,6 +1347,7 @@ long hitungBiaya(int kodeLayanan, int berat, long *biayaAwal, long *diskon, long
     *biayaAwal = (long)tarif * berat;
     *diskon = hitungDiskon(berat, *biayaAwal);
     biayaAkhir = *biayaAwal - *diskon;
+    *biayaBayar = biayaAkhir;
     return biayaAkhir;
 }
 
