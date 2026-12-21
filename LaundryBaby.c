@@ -680,29 +680,39 @@ Syarat valid input nama pelanggan adalah:
 5. Tidak boleh diawali atau diakhiri spasi, dan tidak boleh ada dua spasi berurutan}**/
 int validasiNama(const char *nama) {
     if (nama == NULL || nama[0] == '\0') {
-        return 1;
+        return 1; // kosong / NULL
     }
+
     size_t panjang = strlen(nama);
+    if (nama[0] == ' ' || nama[panjang - 1] == ' ') {
+        return 2; // spasi di awal atau akhir
+    }
+
+    if (panjang > 15) {
+        return 1; // melebihi batas maksimal 15 karakter (termasuk spasi)
+    }
+
     int jumlahHuruf = 0;
     for (size_t i = 0; i < panjang; i++) {
         unsigned char karakter = (unsigned char)nama[i];
+
         if (karakter == ' ') {
             if (i + 1 < panjang && (unsigned char)nama[i + 1] == ' ') {
-                return 2; // dua spasi berurutan (TC013)
+                return 2; // dua spasi berurutan
             }
-        } else if ((karakter >= 'A' && karakter <= 'Z') || (karakter >= 'a' && karakter <= 'z')) {
+        } else if ((karakter >= 'A' && karakter <= 'Z') ||
+                   (karakter >= 'a' && karakter <= 'z')) {
             jumlahHuruf++;
         } else {
-            return 3; // angka, simbol, tanda baca, '|', '\r', '\n' (TC014-TC018)
+            return 3; // angka, simbol, tanda baca, '|', '\r', '\n', dll.
         }
     }
-    if (nama[0] == ' ' || nama[panjang - 1] == ' ') {
-        return 2; // TC011, TC012 (dan TC010 jika diperlakukan sebagai spasi)
+
+    if (jumlahHuruf < 3) {
+        return 1; // kurang dari 3 huruf
     }
-    if (panjang > 15 || jumlahHuruf < 3) {
-        return 1; // TC004, TC006, TC008, TC009
-    }
-    return 4;
+
+    return 4; // valid
 }
 
 //Body Modul Fungsi Validasi Nomor Telepon
@@ -718,21 +728,29 @@ Syarat valid nomor telepon adalah:
 4. Minimal 10 digit dan maksimal 13 digit}**/
 int validasiNoTelp(const char *noTelp) {
     if (noTelp == NULL || noTelp[0] == '\0') {
-        return 1;
+        return 1; // kosong / NULL
     }
+
     size_t panjang = strlen(noTelp);
+
+    // Cek karakter non-digit terlebih dahulu (sesuai urutan return 2)
     for (size_t i = 0; i < panjang; i++) {
         if (noTelp[i] < '0' || noTelp[i] > '9') {
             return 2;
         }
     }
-    if (panjang < 10 || panjang > 13) {
-        return 1;
-    }
+
+    // Cek awalan 0 (sesuai return 3)
     if (noTelp[0] != '0') {
         return 3;
     }
-    return 4;
+
+    // Cek panjang 10-13 digit (sesuai return 1)
+    if (panjang < 10 || panjang > 13) {
+        return 1;
+    }
+
+    return 4; // valid
 }
 
 //Body Modul Fungsi Validasi Berat Cucian
