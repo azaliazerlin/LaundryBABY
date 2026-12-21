@@ -52,13 +52,13 @@ I.S.: Biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang p
 F.S.: Biaya awal laundry, nominal diskon yang didapatkan, dan biaya akhir yang perlu dibayarkan sudah ditampilkan ke layar.}**/
 
 bool menuTambahTransaksiBaru(void);
-/**{Deskripsi: Fungsi mengembalikan nilai true jika pengguna ingin input transaksi lain dan mengembalikan nilai false jika pengguna ingin kembali ke halaman sebelumnya.}**/
+/**{Deskripsi: Fungsi mengembalikan nilai true jika pengguna ingin menambahkan transaksi lain dan mengembalikan nilai false jika pengguna ingin kembali ke halaman sebelumnya.}**/
 
 char *generateIDTransaksi(int jumlahData);
 /**{Deskripsi: Fungsi mengembalikan 4 digit ID transaksi yang dibuat berdasarkan nomor urut data transaksi di file data_laundry.txt.}**/
 
 char *formatID(const char *prefix, int nomorUrut);
-/**{Deskripsi: Fungsi mengembalikan 3 digit nomor urut data transaksi yang dibuat berdasarkan jumlah data yang sudah adu di file data_laundry.txt.}**/
+/**{Deskripsi: Fungsi mengembalikan 3 digit nomor urut data transaksi yang dibuat berdasarkan jumlah data yang sudah ada di file data_laundry.txt.}**/
 
 int validasiNama(const char *nama);
 /**{Fungsi mengembalikan nilai:
