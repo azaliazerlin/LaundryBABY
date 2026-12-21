@@ -1428,8 +1428,8 @@ int inputMetodePengantaran(void) {
 
 //Body Modul Prosedur Lihat Seluruh Transaksi
 /**{Deskripsi: Prosedur menampilkan seluruh data transaksi dalam bentuk tabel beserta total transaksi
-I.S.: dataTransaksi berisi jumlahData transaksi (bisa kosong)
-F.S.: Seluruh transaksi (atau pesan data kosong) tampil di layar dan pengguna kembali ke halaman sebelumnya}**/
+   I.S.: dataTransaksi berisi jumlahData transaksi (bisa kosong)
+   F.S.: Seluruh transaksi (atau pesan data kosong) tampil di layar dan pengguna kembali ke halaman sebelumnya}**/
 void lihatSeluruhTransaksi(const Transaksi dataTransaksi[], int jumlahData) {
     int i;
 
@@ -1446,7 +1446,7 @@ void lihatSeluruhTransaksi(const Transaksi dataTransaksi[], int jumlahData) {
         printf("ID   | Nama Pelanggan  | Nomor Telepon | Layanan      | Berat (kg)  | Biaya (Rp)  | Status               | Metode Pengantaran\n");
         printf("-----+-----------------+---------------+--------------+-------------+-------------+----------------------+-------------------\n");
         for (i = 0; i < jumlahData; i++) {
-            tampilBarisTabelTransaksi(&dataTransaksi[i]);
+            tampilBarisTabelTransaksi(dataTransaksi[i]);
         }
         printf("-----------------------------------------------------------------------------------------------------------------------------\n");
         printf("Total Transaksi: %d\n\n", jumlahData);
@@ -1474,7 +1474,7 @@ void lihatTransaksiPerLayanan(const Transaksi dataTransaksi[], int jumlahData) {
             }
             bersihkanBuffer();
             if (pilihanLayanan < 0 || pilihanLayanan > 3) {
-                printf("[!] Pilihan tidak valid (diisi 1/2/3/0), silakan input ulang!\n\n");
+                printf("\n[!] Pilihan tidak valid (diisi 1/2/3/0), silakan input ulang!\n\n");
             }
         } while (pilihanLayanan < 0 || pilihanLayanan > 3);
         switch (pilihanLayanan) {
@@ -1529,7 +1529,13 @@ void prosesLihatPerLayanan(const Transaksi dataTransaksi[], int jumlahData, int 
 
     clearScreen();
     printf("=============================================================================================================================\n");
-    printf("--------------------------------------------------- LAYANAN > %s ---------------------------------------------------\n", namaKapital);
+    if (kodeLayanan == 1) {
+        printf("--------------------------------------------------- LAYANAN > %s ---------------------------------------------------\n", namaKapital);
+    } else if (kodeLayanan == 2) {
+        printf("---------------------------------------------------- LAYANAN > %s -------------------------------------------------\n", namaKapital);
+    } else {
+        printf("---------------------------------------------------- LAYANAN > %s ------------------------------------------------------\n", namaKapital);
+    }
     printf("=============================================================================================================================\n\n");
     if (jumlahData <= 0) {
         printf("[!] Belum ada data transaksi dengan jenis layanan \"%s\"!\n", namaLayanan);
@@ -1576,7 +1582,7 @@ void tampilTabelTransaksiByLayanan(const Transaksi dataTransaksi[], int jumlahDa
     printf("-----+-----------------+---------------+--------------+-------------+-------------+----------------------+-------------------\n");
     for (i = 0; i < jumlahData; i++) {
         if (dataTransaksi[i].layanan == kodeLayanan) {
-            tampilBarisTabelTransaksi(&dataTransaksi[i]);
+            tampilBarisTabelTransaksi(dataTransaksi[i]);
             (*jumlahCocok)++;
         }
     }
@@ -1602,7 +1608,7 @@ void lihatTransaksiPerMetodPengantaran(const Transaksi dataTransaksi[], int juml
             }
             bersihkanBuffer();
             if (pilihanMetode < 0 || pilihanMetode > 2) {
-                printf("[!] Pilihan tidak valid (diisi 1/2/0), silakan input ulang!\n\n");
+                printf("\n[!] Pilihan tidak valid (diisi 1/2/0), silakan input ulang!\n\n");
             }
         } while (pilihanMetode < 0 || pilihanMetode > 2);
         switch (pilihanMetode) {
@@ -1653,7 +1659,11 @@ void prosesLihatPerMetodePengantaran(const Transaksi dataTransaksi[], int jumlah
 
     clearScreen();
     printf("=============================================================================================================================\n");
-    printf("--------------------------------------------- METODE PENGANTARAN > %s --------------------------------------------\n", namaKapital);
+    if (kodeMetode == 1) {
+        printf("--------------------------------------------- METODE PENGANTARAN > %s --------------------------------------------\n", namaKapital);
+    } else {
+        printf("--------------------------------------------- METODE PENGANTARAN > %s ---------------------------------------------\n", namaKapital);
+    }
     printf("=============================================================================================================================\n\n");
     if (jumlahData <= 0) {
         printf("[!] Belum ada data transaksi dengan Metode Pengantaran \"%s\"!\n", namaMetode);
@@ -1700,7 +1710,7 @@ void tampilTabelTransaksiByMetodePengantaran(const Transaksi dataTransaksi[], in
     printf("-----+-----------------+---------------+--------------+-------------+-------------+----------------------+-------------------\n");
     for (i = 0; i < jumlahData; i++) {
         if (dataTransaksi[i].metodePengantaran == kodeMetode) {
-            tampilBarisTabelTransaksi(&dataTransaksi[i]);
+            tampilBarisTabelTransaksi(dataTransaksi[i]);
             (*jumlahCocok)++;
         }
     }
