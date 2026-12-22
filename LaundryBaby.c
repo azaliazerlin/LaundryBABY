@@ -1375,7 +1375,7 @@ int getTarifLayanan(int kodeLayanan) {
 /**{Deskripsi: Fungsi mengembalikan nilai potongan diskon 10% dari biaya awal jika berat > 5 kg, selain itu 0}**/
 long hitungDiskon(int berat, long biayaAwal) {
     if (berat > 5) {
-        return (biayaAwal * 10) / 100;
+        return (biayaAwal/10);
     } else {
         return 0;
     }
